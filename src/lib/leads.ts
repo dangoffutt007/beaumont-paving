@@ -81,9 +81,13 @@ export function leadStorage(): "postgres" | "blob" | "local" {
 
 export const LEAD_BLOB_PREFIX = "leads/";
 
-async function saveLeadToBlob(lead: LeadInput, id: string): Promise<void> {
+export type SavedLead = {
+  id: string;
+  createdAt: string;
+};
+
+async function saveLeadToBlob(lead: LeadInput, id: string, createdAt: string): Promise<void> {
   const { put } = await import("@vercel/blob");
-  const createdAt = new Date().toISOString();
   const record = {
     id,
     createdAt,
@@ -105,18 +109,19 @@ async function saveLeadToBlob(lead: LeadInput, id: string): Promise<void> {
   });
 }
 
-export async function saveLead(lead: LeadInput): Promise<string> {
+export async function saveLead(lead: LeadInput): Promise<SavedLead> {
   const id = randomUUID();
+  const createdAt = new Date().toISOString();
   if (leadStorage() === "blob") {
-    await saveLeadToBlob(lead, id);
-    return id;
+    await saveLeadToBlob(lead, id, createdAt);
+    return { id, createdAt };
   }
   await sql(
-    `insert into leads (id, name, company, phone, email, service, project_size, city, details)
-     values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-    [id, lead.name, lead.company, lead.phone, lead.email, lead.service, lead.projectSize, lead.city, lead.details],
+    `insert into leads (id, name, company, phone, email, service, project_size, city, details, created_at)
+     values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+    [id, lead.name, lead.company, lead.phone, lead.email, lead.service, lead.projectSize, lead.city, lead.details, createdAt],
   );
-  return id;
+  return { id, createdAt };
 }
 
 export async function forwardLead(lead: LeadInput, id: string): Promise<void> {

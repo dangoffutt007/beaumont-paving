@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { forwardLead, parseLead, saveLead } from "@/lib/leads";
+import { notifyLead } from "@/lib/notify";
 
 export const runtime = "nodejs";
 
@@ -58,10 +59,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  let saved;
   try {
-    const id = await saveLead(parsed.lead);
-    await forwardLead(parsed.lead, id);
-    return NextResponse.json({ ok: true, id });
+    saved = await saveLead(parsed.lead);
   } catch (error) {
     console.error("lead save failed");
     void error;
@@ -70,6 +70,15 @@ export async function POST(request: Request) {
       { status: 500 },
     );
   }
+
+  try {
+    await Promise.all([forwardLead(parsed.lead, saved.id), notifyLead(parsed.lead, saved)]);
+  } catch (error) {
+    console.error("lead follow-up failed");
+    void error;
+  }
+
+  return NextResponse.json({ ok: true, id: saved.id });
 }
 
 export async function GET() {
