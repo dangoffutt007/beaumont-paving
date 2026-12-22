@@ -65,6 +65,10 @@ function textBody(alert: Alert): string {
   return [
     "A new quote request was submitted on beaumontpaving.com.",
     "",
+    "Write to the customer from the quotes@beaumontpaving.com mailbox.",
+    `Customer email: ${alert.email}`,
+    `Customer phone: ${alert.phone}`,
+    "",
     ...alertFields(alert).map(([label, value]) => `${label}: ${value}`),
     "",
     `Request id: ${alert.id}`,
@@ -78,7 +82,16 @@ function htmlBody(alert: Alert): string {
       return `<tr><th align="left" valign="top" style="padding:6px 12px 6px 0">${escapeHtml(label)}</th><td style="padding:6px 0">${html}</td></tr>`;
     })
     .join("");
-  return `<p>A new quote request was submitted on beaumontpaving.com.</p><table>${rows}</table><p>Request id: ${escapeHtml(alert.id)}</p>`;
+  const email = escapeHtml(alert.email);
+  const phone = escapeHtml(alert.phone);
+  return [
+    "<p>A new quote request was submitted on beaumontpaving.com.</p>",
+    "<p>Write to the customer from the quotes@beaumontpaving.com mailbox.</p>",
+    `<p><strong>Customer email:</strong> <a href="mailto:${email}">${email}</a><br>`,
+    `<strong>Customer phone:</strong> ${phone}</p>`,
+    `<table>${rows}</table>`,
+    `<p>Request id: ${escapeHtml(alert.id)}</p>`,
+  ].join("");
 }
 
 function smsBody(alert: Alert): string {

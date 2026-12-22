@@ -35,11 +35,13 @@ No provider keys belong in the repo. Set them in the Vercel project environment,
 | Variable | Purpose |
 | --- | --- |
 | `RESEND_API_KEY` | Resend API key. |
-| `LEAD_NOTIFY_EMAIL` | Inbox that receives the alert. Separate multiple addresses with commas. |
-| `LEAD_NOTIFY_FROM` | Sender, for example `Beaumont Paving <quotes@beaumontpaving.com>`. The domain must be verified in Resend. |
+| `LEAD_NOTIFY_EMAIL` | Inbox that receives the alert. Set this to `dangoffutt@msn.com`. Separate multiple addresses with commas. |
+| `LEAD_NOTIFY_FROM` | Sender. Set this to `Beaumont Paving <quotes@beaumontpaving.com>` after the domain is verified in Resend. |
 | `RESEND_API_URL` | Optional. Leave unset to use `https://api.resend.com/emails`. |
 
-The email includes the name, company or property, phone, email, service, project size, city, details, and time submitted. Replying to the alert replies to the visitor.
+The alert goes to Dan. Its Reply-To is the customer's email, so the customer details are easy to find in the message. The body shows the customer's email and phone at the top. Dan replies to the customer himself from the separate `quotes@beaumontpaving.com` mailbox. The site does not receive or relay those replies.
+
+The email also includes the name, company or property, service, project size, city, details, and time submitted.
 
 ### SMS variables
 
@@ -58,9 +60,13 @@ Set all four to enable texts. Leave them unset to send email only.
 1. Create a free Resend account.
 2. Add `beaumontpaving.com`, or a subdomain such as `alerts.beaumontpaving.com`, and publish the DNS records Resend shows until the domain is verified.
 3. Create a Resend API key.
-4. In the Vercel project, add `RESEND_API_KEY`, `LEAD_NOTIFY_EMAIL`, and `LEAD_NOTIFY_FROM` for Production. Use an address on the verified domain as the sender.
+4. In the Vercel project, add these for Production:
+   - `RESEND_API_KEY`
+   - `LEAD_NOTIFY_EMAIL` = `dangoffutt@msn.com`
+   - `LEAD_NOTIFY_FROM` = `Beaumont Paving <quotes@beaumontpaving.com>`
 5. Redeploy the production site.
-6. Submit a quote request and confirm the alert arrives. Until the domain is verified, Resend only delivers from `beth.t@example.com` to the Resend account email.
+6. Submit a quote request and confirm the alert arrives at `dangoffutt@msn.com` from `Beaumont Paving <quotes@beaumontpaving.com>`. Until the domain is verified, Resend only delivers from `beth.t@example.com` to the Resend account email.
+7. Reply to the customer from the `quotes@beaumontpaving.com` mailbox, using the email and phone in the alert.
 
 Optional text alerts:
 

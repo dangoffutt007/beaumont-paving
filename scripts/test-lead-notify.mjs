@@ -63,7 +63,11 @@ async function main() {
     assert(text.includes(value), `email text missing ${value}`);
   }
   assert(text.includes("Time submitted:"), "email text missing submitted time");
-  assert(email.reply_to === lead.email, "email should reply to the visitor");
+  assert(text.includes(`Customer email: ${lead.email}`), "email text should show the customer email");
+  assert(text.includes(`Customer phone: ${lead.phone}`), "email text should show the customer phone");
+  assert(email.reply_to === lead.email, "email Reply-To should be the customer's email");
+  assert(email.from === "Beaumont Paving <quotes@beaumontpaving.com>", "email should be sent from the quotes mailbox");
+  assert(Array.isArray(email.to) && email.to.includes("dangoffutt@msn.com"), "email should be sent to Dan");
   assert(emails[0].authorization === "Bearer test-resend-key", "email request should use the env API key");
   assert(emails[0].idempotencyKey === saved.data.id, "email request should use the lead id as the idempotency key");
 
