@@ -62,8 +62,55 @@ export function parseLead(body: unknown): { ok: true; lead: LeadInput } | { ok: 
   return { ok: true, lead };
 }
 
+function envSet(name: string): boolean {
+  return (process.env[name]?.trim() ?? "") !== "";
+}
+
+/**
+ * Where leads are stored:
+ * - Postgres when DATABASE_URL is set;
+ * - otherwise the private Vercel Blob store when BLOB_READ_WRITE_TOKEN (or BLOB_STORE_ID) is set,
+ *   one private JSON blob per lead at leads/<createdAt>-<id>.json;
+ * - otherwise the local/in-memory database (development only, not durable in production).
+ */
+export function leadStorage(): "postgres" | "blob" | "local" {
+  if (envSet("DATABASE_URL")) return "postgres";
+  if (envSet("BLOB_READ_WRITE_TOKEN") || envSet("BLOB_STORE_ID")) return "blob";
+  return "local";
+}
+
+export const LEAD_BLOB_PREFIX = "leads/";
+
+async function saveLeadToBlob(lead: LeadInput, id: string): Promise<void> {
+  const { put } = await import("@vercel/blob");
+  const createdAt = new Date().toISOString();
+  const record = {
+    id,
+    createdAt,
+    name: lead.name,
+    company: lead.company,
+    phone: lead.phone,
+    email: lead.email,
+    service: lead.service,
+    projectSize: lead.projectSize,
+    city: lead.city,
+    details: lead.details,
+  };
+  const pathname = `${LEAD_BLOB_PREFIX}${createdAt.replace(/[:.]/g, "-")}-${id}.json`;
+  await put(pathname, JSON.stringify(record), {
+    access: "private",
+    contentType: "application/json",
+    addRandomSuffix: false,
+    allowOverwrite: false,
+  });
+}
+
 export async function saveLead(lead: LeadInput): Promise<string> {
   const id = randomUUID();
+  if (leadStorage() === "blob") {
+    await saveLeadToBlob(lead, id);
+    return id;
+  }
   await sql(
     `insert into leads (id, name, company, phone, email, service, project_size, city, details)
      values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
@@ -93,7 +140,12 @@ export async function forwardLead(lead: LeadInput, id: string): Promise<void> {
   try {
     const response = await fetch(url, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+        ...(process.env.LEAD_WEBHOOK_SECRET?.trim()
+          ? { authorization: `Bearer ${process.env.LEAD_WEBHOOK_SECRET.trim()}` }
+          : {}),
+      },
       body: JSON.stringify({
         id,
         name: lead.name,

@@ -14,7 +14,7 @@ import { businessJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Commercial Asphalt Paving in Beaumont, TX | Beaumont Paving",
   description:
-    "Commercial asphalt paving, parking lot resurfacing, sealcoating, striping, and repair quotes for Beaumont and the Golden Triangle. Call (409) 555-0194.",
+    "Commercial asphalt paving, parking lot resurfacing, sealcoating, striping, and repair quotes for Beaumont and the Golden Triangle. Call (409) 257-7044.",
   path: "/",
 });
 

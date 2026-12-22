@@ -7,7 +7,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Get a Commercial Paving Quote in Beaumont, TX | Beaumont Paving",
   description:
-    "Request a free commercial asphalt paving estimate for Beaumont, Port Arthur, Nederland, Lumberton, Orange, Groves, or Vidor. Call (409) 555-0194.",
+    "Request a free commercial asphalt paving estimate for Beaumont, Port Arthur, Nederland, Lumberton, Orange, Groves, or Vidor. Call (409) 257-7044.",
   path: "/get-a-quote",
 });
 

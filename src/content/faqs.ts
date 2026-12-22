@@ -24,7 +24,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "How do I get a commercial paving quote?",
     answer:
-      "Call (409) 555-0194 or submit the quote form with the property name, city, service, approximate size, and project details. A coordinator uses that information to arrange an estimate.",
+      "Call (409) 257-7044 or submit the quote form with the property name, city, service, approximate size, and project details. A coordinator uses that information to arrange an estimate.",
   },
 ];
 
@@ -87,6 +87,6 @@ export const siteFaqs: FaqItem[] = [
   {
     question: "How do I request a free commercial paving estimate?",
     answer:
-      "Use the quote form or call (409) 555-0194. Include your name, company or property, phone, email, service, approximate size, city, and project details. Submitting the form does not obligate you to hire a crew.",
+      "Use the quote form or call (409) 257-7044. Include your name, company or property, phone, email, service, approximate size, city, and project details. Submitting the form does not obligate you to hire a crew.",
   },
 ];
