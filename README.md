@@ -10,7 +10,7 @@ Change the tracking number, brand, and domain in `src/config/site.ts`.
 
 ## Quote requests
 
-`POST /api/leads` validates the form and stores the request in Postgres when `DATABASE_URL` is set, or in local PGlite otherwise. If `LEAD_WEBHOOK_URL` is set, the saved request is forwarded to that URL. Leads are not listed on a public page.
+`POST /api/leads` validates the form and stores the request in Postgres when `DATABASE_URL` is set, or in local PGlite otherwise. If `LEAD_WEBHOOK_URL` is set, the saved request is forwarded to that URL. The webhook is optional: quote requests are still saved when it is unset. Leads are not listed on a public page.
 
 ## Scripts
 
