@@ -10,11 +10,12 @@ export function SiteFooter() {
         <div>
           <h2>{site.name}</h2>
           <p>
-            A local commercial paving quote and service network for Beaumont and the Golden Triangle.
-            We connect property owners, managers, and facility teams with vetted Southeast Texas paving crews.
+            Commercial paving quotes for Beaumont and the Golden Triangle. We take the request, then
+            connect the property with a Southeast Texas paving crew. This site is a quote and referral
+            service, not a contractor.
           </p>
           <p className="fine">
-            This site does not publish customer reviews, ratings, license numbers, or a street address.
+            No customer reviews, ratings, license numbers, or street address are published here.
             Cost figures are planning ranges, not bids.
           </p>
         </div>

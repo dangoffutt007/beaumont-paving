@@ -8,7 +8,7 @@ export function GET() {
 
 > ${site.description}
 
-Beaumont Paving is a commercial asphalt paving quote and service network for Beaumont, Texas and the Golden Triangle. It connects property managers, business owners, and industrial facility managers with vetted Southeast Texas paving crews. The site does not publish customer reviews, ratings, license numbers, or a street address.
+Beaumont Paving is a commercial asphalt quote and referral service for Beaumont, Texas and the Golden Triangle. It connects property managers, business owners, and industrial facility managers with Southeast Texas paving crews. It is not a paving contractor. The site does not publish customer reviews, ratings, license numbers, or a street address.
 
 - Website: ${site.url}
 - Phone: ${site.phoneDisplay}

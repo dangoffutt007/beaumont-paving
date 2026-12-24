@@ -25,10 +25,10 @@ export default function FaqPage() {
       <section className="page-hero">
         <div className="wrap">
           <p className="breadcrumbs"><Link href="/">Home</Link> / FAQ</p>
-          <h1>Commercial paving FAQ</h1>
+          <h1>Questions Beaumont property managers actually ask</h1>
           <p>
-            Short answers for property managers, business owners, and facility teams comparing paving, resurfacing,
-            sealcoating, striping, and repair in Beaumont and the Golden Triangle.
+            Straight answers on cost, overlay versus replacement, clay, sealcoating, accessible striping, and
+            how a commercial quote request works in the Golden Triangle.
           </p>
         </div>
       </section>

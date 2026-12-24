@@ -24,10 +24,10 @@ export default function ServicesPage() {
       <section className="page-hero">
         <div className="wrap">
           <p className="breadcrumbs"><Link href="/">Home</Link> / Services</p>
-          <h1>Commercial paving services</h1>
+          <h1>Commercial paving services for Golden Triangle lots</h1>
           <p>
-            In-depth guidance for Beaumont and Golden Triangle properties: new commercial asphalt, resurfacing,
-            repair, sealcoating, striping and ADA layout, and heavy-duty industrial pavement.
+            New commercial asphalt, resurfacing, repair, sealcoating, striping and ADA layout, and heavy-duty
+            industrial pavement. Each page says when the method fits a Beaumont-area lot, and when it does not.
           </p>
         </div>
       </section>

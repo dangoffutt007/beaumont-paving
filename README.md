@@ -2,7 +2,7 @@
 
 Commercial asphalt paving lead-generation site for Beaumont, TX and the Golden Triangle. Target domain: `beaumontpaving.com`. The site is ready to publish as a public quote and service site.
 
-Beaumont Paving is presented as a local quote and service network that connects property owners with vetted Southeast Texas paving crews. The site does not publish customer reviews, ratings, license numbers, or a street address.
+Beaumont Paving is presented as a commercial quote and referral service that connects property owners with Southeast Texas paving crews. The site does not publish customer reviews, ratings, license numbers, or a street address, and it does not claim to be a paving contractor.
 
 ## Phone and brand
 

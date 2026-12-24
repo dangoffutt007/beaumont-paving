@@ -118,7 +118,10 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
         {status === "sending" ? "Sending…" : "Request a free estimate"}
       </button>
       <p className="privacy">
-        Requests are stored for follow-up and are not published. A configured lead webhook may receive the request.
+        Commercial properties only. Requests are stored for follow-up and are not published.
+      </p>
+      <p className="privacy">
+        Prefer to talk? Call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>.
       </p>
       <p className={`form-status ${status === "ok" ? "ok" : status === "bad" ? "bad" : ""}`} role="status" aria-live="polite">
         {message}

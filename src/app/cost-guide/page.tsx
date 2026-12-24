@@ -25,10 +25,10 @@ export default function CostGuidePage() {
       <section className="page-hero">
         <div className="wrap">
           <p className="breadcrumbs"><Link href="/">Home</Link> / Cost guide</p>
-          <h1>Beaumont commercial asphalt paving cost guide</h1>
+          <h1>What a Beaumont commercial lot often costs to fix</h1>
           <p>
-            Planning ranges for commercial lots in Beaumont and the Golden Triangle. Figures are typical Southeast Texas
-            estimates, labeled for budgeting. They are not quotes.
+            Planning ranges for commercial lots in Beaumont and the Golden Triangle. Clay, drainage, truck traffic,
+            and phasing move a job inside these ranges. They are not quotes.
           </p>
         </div>
       </section>

@@ -7,9 +7,9 @@ export const site = {
   phoneTel: "+14092577044",
   locale: "en_US",
   region: "Beaumont, TX",
-  tagline: "Commercial asphalt paving quotes for Beaumont and the Golden Triangle",
+  tagline: "Commercial paving quotes for Beaumont lots that sit on clay, rain, and truck traffic",
   description:
-    "Beaumont Paving is a local commercial paving quote and service network. We connect property owners, managers, and industrial facilities in Beaumont, Port Arthur, Nederland, Lumberton, Orange, Groves, and Vidor with vetted Southeast Texas paving crews.",
+    "Beaumont Paving takes commercial asphalt quote requests for Beaumont, Port Arthur, Nederland, Lumberton, Orange, Groves, and Vidor, then connects the property with a Southeast Texas paving crew. The site is a quote and referral service, not a paving contractor.",
 } as const;
 
 export const nav = [

@@ -2,29 +2,29 @@ export type FaqItem = { question: string; answer: string };
 
 export const homeFaqs: FaqItem[] = [
   {
+    question: "The same stalls flood after every Beaumont storm. Is an overlay enough?",
+    answer:
+      "Usually not by itself. If water sits in the same place after rain, the grade or the inlets are part of the problem. An overlay that copies that grade keeps the pond. Walk the lot after a storm, then decide on repair, milling, or replacement.",
+  },
+  {
     question: "How much does commercial asphalt paving cost in Beaumont, TX?",
     answer:
       "Typical Southeast Texas planning ranges vary by method. Sealcoating is usually the lowest cost per square foot, overlays cost more, and full-depth replacement costs the most. Truck courts cost more than car parking. These are estimates for planning, not a quote. See the cost guide, then request a site estimate.",
   },
   {
-    question: "What is the difference between an overlay and full-depth replacement?",
-    answer:
-      "An overlay adds new asphalt over pavement whose base is still sound. Full-depth replacement removes failed asphalt and base and rebuilds the section. If the lot has alligator cracking, pumping, or sinking patches, replacement or deep repair is usually the lasting fix.",
-  },
-  {
     question: "Why do Beaumont parking lots fail?",
     answer:
-      "Expansive clay, heavy rain, flat drainage, and truck traffic are the usual causes. Water enters cracks, the base softens, and traffic breaks the surface. Thickness, base preparation, and drainage matter as much as the asphalt itself.",
+      "Beaumont clay swells and shrinks, the ground is nearly flat, and the city gets about 60 inches of rain a year. Water enters cracks, the base softens, and traffic breaks the surface. Thickness, base preparation, and drainage matter as much as the asphalt itself.",
   },
   {
     question: "Which cities do you serve?",
     answer:
-      "Beaumont Paving takes commercial quote requests for Beaumont, Port Arthur, Nederland, Lumberton, Orange, Groves, and Vidor.",
+      "Beaumont Paving takes commercial quote requests for Beaumont, Port Arthur, Nederland, Lumberton, Orange, Groves, and Vidor. Dedicated pages cover the first five cities, with local notes for each.",
   },
   {
     question: "How do I get a commercial paving quote?",
     answer:
-      "Call (409) 257-7044 or submit the quote form with the property name, city, service, approximate size, and project details. A coordinator uses that information to arrange an estimate.",
+      "Call (409) 257-7044 or submit the quote form with the property name, city, service, approximate size, and project details. A coordinator uses that information to arrange an estimate. This site is a quote and referral service, not a paving contractor.",
   },
 ];
 
@@ -77,12 +77,12 @@ export const siteFaqs: FaqItem[] = [
   {
     question: "What cities are in the service area?",
     answer:
-      "The service area is Beaumont and the Golden Triangle: Port Arthur, Nederland, Lumberton, Orange, Groves, and Vidor. Dedicated pages cover Beaumont, Port Arthur, Nederland, Orange, and Lumberton.",
+      "The service area is Beaumont and the Golden Triangle: Port Arthur, Nederland, Lumberton, Orange, Groves, and Vidor. Dedicated pages cover Beaumont, Port Arthur, Nederland, Orange, and Lumberton, each with local notes for that city.",
   },
   {
     question: "Is Beaumont Paving a single paving contractor?",
     answer:
-      "Beaumont Paving is a local commercial paving quote and service network. It connects property owners, managers, and facility teams with vetted Southeast Texas paving crews. This site does not publish customer reviews, ratings, license numbers, or a street address.",
+      "No. Beaumont Paving is a commercial quote and referral service. It connects property owners, managers, and facility teams with Southeast Texas paving crews. This site does not publish customer reviews, ratings, license numbers, or a street address.",
   },
   {
     question: "How do I request a free commercial paving estimate?",

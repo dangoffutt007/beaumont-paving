@@ -18,6 +18,21 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
+const lotTypes = [
+  {
+    title: "Retail that has to stay open",
+    text: "West-side Beaumont centers on Dowlen and Phelan, Mid County strips, and Lumberton highway retail usually need phasing. Saturday traffic, cart paths, and accessible stalls belong in the estimate.",
+  },
+  {
+    title: "Clinics, churches, and schools",
+    text: "These lots fill on a schedule. The accessible route to the door, drop-off lanes, and a short closure window matter as much as the asphalt thickness.",
+  },
+  {
+    title: "Truck courts and plant-support yards",
+    text: "Port Arthur, Orange, and the industrial sides of Beaumont put tractor-trailers on private pavement. Quote the gate, the first turn, and the dock separately from the employee stalls.",
+  },
+];
+
 export default function HomePage() {
   return (
     <>
@@ -26,24 +41,27 @@ export default function HomePage() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <p className="eyebrow">Beaumont · Golden Triangle · Commercial only</p>
-            <h1>Commercial asphalt paving for Beaumont properties</h1>
+            <p className="eyebrow">Commercial lots only · Beaumont and the Golden Triangle</p>
+            <h1>The lot ponds after every Gulf storm. Start there.</h1>
             <p className="lead">
-              Quote requests for parking lots, truck courts, resurfacing, sealcoating, striping, and asphalt repair
-              across Beaumont, Port Arthur, Nederland, Lumberton, Orange, Groves, and Vidor.
+              Beaumont Paving takes commercial quote requests for parking lots, truck courts, resurfacing,
+              sealcoating, striping, and repair. The work sits on Beaumont clay, nearly flat ground, and
+              about 60 inches of rain a year. A useful estimate starts with drainage, the base, and the
+              heaviest vehicle that actually uses the pavement.
             </p>
             <ul className="hero-points">
-              <li>Built around Gulf Coast clay, drainage, and heavy rainfall</li>
-              <li>Separate guidance for car lots and 18-wheeler courts</li>
-              <li>Free estimate requests for property managers and facility teams</li>
+              <li>Car lots and 18-wheeler courts are priced as different sections</li>
+              <li>Property managers can keep tenants parked by phasing the work</li>
+              <li>Call {site.phoneDisplay} or send the form with the city and approximate size</li>
             </ul>
-            <p style={{ marginTop: "1.2rem" }}>
+            <p className="hero-actions">
               <a className="btn btn-amber" href={`tel:${site.phoneTel}`}>Call {site.phoneDisplay}</a>
+              <Link className="btn btn-ghost" href="/service-areas/beaumont-tx">Beaumont lot notes</Link>
             </p>
           </div>
           <div className="panel" id="quote">
-            <h2>Request a quote</h2>
-            <p className="muted">Tell us the property, the city, and the approximate size.</p>
+            <h2>Request a commercial quote</h2>
+            <p className="muted">Property, city, approximate size, and whether trucks use the lot.</p>
             <QuoteForm compact />
           </div>
         </div>
@@ -52,10 +70,32 @@ export default function HomePage() {
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <p className="eyebrow">Services</p>
-            <h2>Commercial paving services</h2>
+            <p className="eyebrow">Who this is for</p>
+            <h2>Different Golden Triangle lots fail in different places</h2>
             <p className="muted">
-              Each service page covers local conditions, typical specifications, process steps, and a quote form.
+              A clinic lot, a Saturday retail lot, and a truck court should not share one generic paving pitch.
+              Tell us which kind of property you manage.
+            </p>
+          </div>
+          <div className="grid-3">
+            {lotTypes.map((item) => (
+              <article className="reason" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-concrete">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">Services</p>
+            <h2>Commercial paving work we take requests for</h2>
+            <p className="muted">
+              Each service page covers when the method fits, when it does not, and what a Southeast Texas
+              estimate should actually list.
             </p>
           </div>
           <div className="cards">
@@ -70,29 +110,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-concrete">
+      <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <p className="eyebrow">Local conditions</p>
-            <h2>Why Golden Triangle lots need a different spec</h2>
+            <p className="eyebrow">Local ground and weather</p>
+            <h2>Why a copied lot spec fails in Beaumont</h2>
           </div>
           <div className="grid-3">
             <article className="reason">
-              <h3>Expansive clay</h3>
+              <h3>Beaumont clay</h3>
               <p>
-                Beaumont clay swells when wet and shrinks when dry. Thin pavement over soft spots cracks, pumps, and settles.
-                Base preparation and undercutting are part of a durable local section.
+                The local soil series is poorly drained clay that swells when wet and shrinks when dry.
+                Thin pavement over a soft spot cracks, pumps, and settles. Base preparation is part of the job.
               </p>
             </article>
             <article className="reason">
-              <h3>Rain and flat drainage</h3>
+              <h3>Rain that sits</h3>
               <p>
-                Southeast Texas storms leave water on flat lots. Ponding softens the base and strips binder.
-                Grades, inlets, and mill-and-overlay decisions matter as much as the surface mix.
+                Beaumont climate normals put annual rainfall near 60 inches. Flat lots hold water in the same
+                stalls after ordinary storms. An overlay that copies a failed grade keeps the pond.
               </p>
             </article>
             <article className="reason">
-              <h3>Industrial truck loads</h3>
+              <h3>Plant and port trucks</h3>
               <p>
                 Refineries, ports, and the warehouses that serve them put tractor-trailers on private pavement.
                 A car-lot thickness is the wrong default for a truck court, dumpster pad, or gate apron.
@@ -102,13 +142,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-concrete">
         <div className="wrap">
           <div className="section-head">
             <p className="eyebrow">Planning ranges</p>
-            <h2>Transparent commercial cost overview</h2>
+            <h2>What commercial work often costs here</h2>
             <p className="muted">
-              Typical Southeast Texas estimates for planning. These are not bids. Square footage, base condition, and truck traffic change the price.
+              Typical Southeast Texas estimates for planning. These are not bids. Square footage, base condition,
+              and truck traffic change the price.
             </p>
           </div>
           <div className="table-wrap">
@@ -137,57 +178,43 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-concrete">
+      <section className="section">
         <div className="wrap grid-2">
           <div>
             <p className="eyebrow">Questions</p>
-            <h2>Commercial paving FAQ</h2>
+            <h2>What property managers ask first</h2>
             <FaqList items={homeFaqs} />
             <p><Link href="/faq">See the full FAQ</Link></p>
           </div>
           <div>
             <p className="eyebrow">Service area</p>
-            <h2>Beaumont and the Golden Triangle</h2>
-            <div className="map-panel">
-              <svg viewBox="0 0 420 280" role="img" aria-label="Schematic map of Beaumont and Golden Triangle service cities">
-                <rect width="420" height="280" fill="#1d2226" />
-                <path d="M40 150 H380" stroke="#3a444b" strokeWidth="6" />
-                <path d="M210 30 V250" stroke="#3a444b" strokeWidth="4" />
-                <text x="48" y="142" fill="#9aa3a8" fontSize="11">I-10</text>
-                <text x="218" y="48" fill="#9aa3a8" fontSize="11">US-69 / US-96</text>
-                <circle cx="200" cy="128" r="10" fill="#E5A00D" />
-                <text x="148" y="118" fill="white" fontSize="14">Beaumont</text>
-                <circle cx="200" cy="52" r="7" fill="#f4f1ea" />
-                <text x="214" y="56" fill="white" fontSize="13">Lumberton</text>
-                <circle cx="132" cy="196" r="7" fill="#f4f1ea" />
-                <text x="58" y="200" fill="white" fontSize="13">Nederland</text>
-                <circle cx="168" cy="236" r="7" fill="#f4f1ea" />
-                <text x="182" y="248" fill="white" fontSize="13">Port Arthur</text>
-                <circle cx="340" cy="150" r="7" fill="#f4f1ea" />
-                <text x="300" y="176" fill="white" fontSize="13">Orange</text>
-                <circle cx="168" cy="214" r="5" fill="#E5A00D" />
-                <text x="108" y="228" fill="#E5A00D" fontSize="12">Groves</text>
-                <circle cx="268" cy="108" r="5" fill="#E5A00D" />
-                <text x="278" y="104" fill="#E5A00D" fontSize="12">Vidor</text>
-              </svg>
-            </div>
-            <ul className="area-list" style={{ marginTop: "0.8rem" }}>
+            <h2>Each city has its own lot problems</h2>
+            <p className="muted">
+              Open the city page for the roads, property types, and details that belong on that request.
+              Groves and Vidor are covered on the quote form.
+            </p>
+            <div className="city-cards">
               {areas.map((area) => (
-                <li key={area.slug}>
-                  <Link href={`/service-areas/${area.slug}`}>{area.city}</Link>
-                </li>
+                <Link className="city-card" key={area.slug} href={`/service-areas/${area.slug}`}>
+                  <strong>{area.city}</strong>
+                  <span>{area.summary}</span>
+                </Link>
               ))}
               {extraCommunities.map((community) => (
-                <li key={community.name}>
-                  <Link href="/get-a-quote">{community.name}</Link>
-                </li>
+                <Link className="city-card" key={community.name} href="/get-a-quote">
+                  <strong>{community.name}</strong>
+                  <span>{community.note}</span>
+                </Link>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand
+        title="Send the city, the size, and the truck traffic"
+        text="That is enough to start a commercial estimate. Call if you would rather talk it through."
+      />
     </>
   );
 }

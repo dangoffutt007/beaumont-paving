@@ -23,7 +23,7 @@ export const services: ServicePage[] = [
     description:
       "Commercial asphalt paving for Beaumont and Golden Triangle properties. New lots, drives, and truck courts planned for Gulf Coast clay, drainage, and heavy traffic.",
     summary:
-      "New asphalt pavement for offices, retail, medical, churches, apartments, and light industrial sites across Beaumont and the Golden Triangle.",
+      "New commercial lots for offices, retail, medical, churches, and apartments, specified for Beaumont clay, drainage, and the trucks the site actually sees.",
     hero: "New commercial asphalt has to survive Beaumont clay, Gulf rainfall, and local truck traffic. A lasting lot starts with the base, the slope, and a mix designed for the loads the site actually sees.",
     sections: [
       {
@@ -54,7 +54,7 @@ export const services: ServicePage[] = [
         paragraphs: [
           "A site visit comes before a firm number. The estimator checks square footage, soil or existing pavement, drainage, truck routes, and whether the business must stay open. Phasing is common on occupied retail and medical sites, and it should be priced up front.",
           "Asphalt should not be placed on a wet base or in rain. A realistic schedule includes base work, paving, cure time, and striping after the surface can hold paint. Light commercial lots often reopen to cars within a day or two, with heavy trucks kept off longer.",
-          "Beaumont Paving is a quote and service network. A request is used to match the property with a Southeast Texas crew that can price the section, drainage, and phasing. The estimate should list demolition, haul-off, base repair, thickness, tack, striping, and any allowance for unsuitable soil.",
+          "Beaumont Paving is a quote and referral service, not a paving contractor. A request is used to match the property with a Southeast Texas crew that can price the section, drainage, and phasing. The estimate should list demolition, haul-off, base repair, thickness, tack, striping, and any allowance for unsuitable soil.",
         ],
       },
     ],
@@ -98,7 +98,7 @@ export const services: ServicePage[] = [
     description:
       "Parking lot paving and asphalt resurfacing for Beaumont commercial properties. Overlay vs. replacement guidance for Gulf Coast lots, drainage, and tenant traffic.",
     summary:
-      "Overlay, mill-and-overlay, and full parking lot replacement for retail, office, medical, and multifamily properties.",
+      "Overlay, mill-and-overlay, or replacement, chosen after someone walks the lot and checks whether the base and the grade still work.",
     hero: "Resurfacing is the right call when the base is still sound and the surface is worn. When the base has failed, a thin overlay only hides the problem for a season. A Beaumont lot needs that distinction made before anyone prices the job.",
     sections: [
       {
@@ -173,7 +173,7 @@ export const services: ServicePage[] = [
     description:
       "Commercial asphalt repair and patching in Beaumont and the Golden Triangle. Potholes, base failures, utility cuts, and trip hazards fixed before they spread.",
     summary:
-      "Pothole repair, full-depth patches, utility-cut restoration, and localized reconstruction for commercial lots and drives.",
+      "Potholes, sunken utility cuts, and dumpster pads repaired to the cause, which in Beaumont is often wet clay under a thin patch.",
     hero: "A pothole on a commercial lot is rarely just a hole in the surface. In Beaumont it is often water in the base, clay moving under the pavement, or a truck route that was never built thick enough. The repair has to match the cause.",
     sections: [
       {
@@ -247,7 +247,7 @@ export const services: ServicePage[] = [
     description:
       "Commercial sealcoating and crack sealing for Beaumont parking lots. Protect asphalt from Gulf sun, rain, and oxidation, and know when sealing is the wrong fix.",
     summary:
-      "Crack sealing and commercial sealcoating that protect sound asphalt from sun, water, and oxidation on Southeast Texas lots.",
+      "Crack sealing and sealcoating for sound lots. Not a fix for alligator cracking, ponding, or a base that pumps after rain.",
     hero: "Sealcoating protects asphalt that is still structurally sound. It does not rebuild a failed base. On a Beaumont lot, the useful sequence is repair, crack seal, then sealcoat, timed for dry weather and a surface that can actually hold the sealer.",
     sections: [
       {
@@ -322,7 +322,7 @@ export const services: ServicePage[] = [
     description:
       "Commercial parking lot striping and ADA stall layout for Beaumont properties. Stall counts, accessible routes, fire lanes, and restriping after paving or sealcoating.",
     summary:
-      "Layout and restriping for commercial stalls, accessible parking, access aisles, fire lanes, and directional markings.",
+      "Stall layout, accessible parking, fire lanes, and restriping after sealcoat or overlay, including lots that serve pickups and work trucks.",
     hero: "Striping is how a paved lot becomes a usable parking lot. Stall width, accessible spaces, fire lanes, and the route to the door all have to work together. Paint cannot correct a slope or a stall that was laid out wrong.",
     sections: [
       {
@@ -397,7 +397,7 @@ export const services: ServicePage[] = [
     description:
       "Industrial and heavy-duty asphalt paving for Beaumont, Port Arthur, and Orange facilities. Truck courts, yards, and 18-wheeler loads on Gulf Coast soils.",
     summary:
-      "Thicker pavement sections for truck courts, laydown yards, plant support lots, and sites that carry loaded trailers.",
+      "Heavier sections for truck courts, plant-support yards, and gate aprons in Beaumont, Port Arthur, and Orange.",
     hero: "Industrial pavement fails when it is built like a car lot. Loaded trucks, tight turns, and Gulf Coast clay demand a thicker section, a stronger base, and details at docks, gates, and dumpster or roll-off areas.",
     sections: [
       {

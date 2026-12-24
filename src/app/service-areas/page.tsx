@@ -23,10 +23,10 @@ export default function ServiceAreasPage() {
       <section className="page-hero">
         <div className="wrap">
           <p className="breadcrumbs"><Link href="/">Home</Link> / Service areas</p>
-          <h1>Golden Triangle service areas</h1>
+          <h1>Each Golden Triangle city has a different lot problem</h1>
           <p>
-            Commercial paving quote requests for Beaumont, Port Arthur, Nederland, Orange, Lumberton, Groves, and Vidor.
-            City pages cover local highways, commercial corridors, and site conditions.
+            Commercial quote requests for Beaumont, Port Arthur, Nederland, Orange, Lumberton, Groves, and Vidor.
+            Open a city page for the roads, property types, and details that belong on that request.
           </p>
         </div>
       </section>
@@ -36,6 +36,7 @@ export default function ServiceAreasPage() {
             <Link className="card" key={area.slug} href={`/service-areas/${area.slug}`}>
               <h2>{area.city}, TX</h2>
               <p>{area.summary}</p>
+              <p className="muted">{area.kicker}</p>
             </Link>
           ))}
         </div>

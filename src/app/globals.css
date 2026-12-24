@@ -34,12 +34,12 @@ a { color: inherit; }
 h1, h2, h3, .display {
   font-family: var(--font-display);
   letter-spacing: 0.01em;
-  line-height: 1.05;
+  line-height: 1.15;
   margin: 0 0 0.6rem;
 }
-h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); text-transform: uppercase; }
-h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); text-transform: uppercase; }
-h3 { font-size: 1.35rem; text-transform: uppercase; }
+h1 { font-size: clamp(2.15rem, 5.2vw, 3.7rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); }
+h3 { font-size: 1.28rem; }
 p { margin: 0 0 1rem; }
 .skip {
   position: absolute;
@@ -131,10 +131,10 @@ p { margin: 0 0 1rem; }
 .call-short { display: none; }
 .hero {
   background:
-    linear-gradient(180deg, rgba(20, 23, 26, 0.2), rgba(20, 23, 26, 0.55)),
-    repeating-linear-gradient(90deg, #1a1e22 0 18px, #171b1e 18px 36px);
+    linear-gradient(105deg, rgba(16, 18, 20, 0.88) 0%, rgba(16, 18, 20, 0.72) 52%, rgba(16, 18, 20, 0.58) 100%),
+    url("/hero.jpg") 62% 38% / cover no-repeat;
   color: white;
-  padding: 2.2rem 0 2.4rem;
+  padding: 2.4rem 0 2.6rem;
 }
 .hero-grid {
   display: grid;
@@ -143,9 +143,10 @@ p { margin: 0 0 1rem; }
   align-items: start;
 }
 .hero-grid > * { min-width: 0; }
-.hero p.lead { font-size: 1.15rem; color: #e6e2d8; max-width: 40rem; }
+.hero p.lead { font-size: 1.12rem; color: #efeae0; max-width: 40rem; }
 .hero-points { display: grid; gap: 0.45rem; padding: 0; margin: 1.2rem 0 0; list-style: none; }
 .hero-points li::before { content: "▸ "; color: var(--amber); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
 .panel {
   background: var(--white);
   color: var(--ink);
@@ -238,9 +239,16 @@ th { background: var(--asphalt); color: white; font-family: var(--font-display);
 .fine { font-size: 0.92rem; color: #b7b1a6; }
 .breadcrumbs { font-size: 0.95rem; margin-bottom: 0.8rem; color: #d9d4ca; }
 .breadcrumbs a { color: var(--amber); }
-.page-hero { background: var(--asphalt); color: white; padding: 2.4rem 0 2rem; }
+.page-hero {
+  background:
+    linear-gradient(180deg, rgba(20, 23, 26, 0.82), rgba(20, 23, 26, 0.92)),
+    url("/hero.jpg") 62% 38% / cover no-repeat;
+  color: white;
+  padding: 2.4rem 0 2rem;
+}
 .page-hero p { color: #e4dfd4; max-width: 46rem; }
 .page-hero a { color: var(--amber); }
+.page-hero h1 { max-width: 22ch; }
 .prose { max-width: 46rem; }
 .prose h2 { margin-top: 1.8rem; }
 .spec-list { display: grid; gap: 0.6rem; padding: 0; list-style: none; }
@@ -271,6 +279,7 @@ input, select, textarea {
   background: white;
   padding: 0.55rem 0.65rem;
   font: inherit;
+  font-size: 16px;
   color: var(--ink);
 }
 textarea { min-height: 110px; resize: vertical; }
@@ -296,6 +305,26 @@ textarea { min-height: 110px; resize: vertical; }
 }
 .diagram { background: white; border: 1px solid var(--line); padding: 0.8rem; }
 .quote-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 1.2rem; align-items: start; }
+.quote-layout .panel { position: sticky; top: 90px; }
+.city-cards { display: grid; gap: 0.7rem; margin-top: 1rem; }
+.city-card {
+  display: grid;
+  gap: 0.25rem;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 0.85rem 0.95rem;
+  text-decoration: none;
+}
+.city-card:hover { border-color: var(--amber); }
+.city-card span { color: var(--muted); font-size: 0.98rem; }
+.ask-list { padding-left: 1.2rem; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; list-style: none; }
+.chip-row li {
+  border: 1px solid var(--line);
+  background: white;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.95rem;
+}
 .mobile-call {
   display: none;
   position: fixed;
@@ -327,6 +356,9 @@ textarea { min-height: 110px; resize: vertical; }
   .mobile-call { display: none; }
   .cta-band .wrap, .split { flex-direction: column; align-items: flex-start; }
   .menu-toggle { display: inline-flex; }
+  .page-hero h1 { max-width: none; }
+  .hero { background-position: 70% 36%; }
+  .quote-layout .panel { position: static; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

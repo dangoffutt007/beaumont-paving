@@ -49,13 +49,17 @@ export default async function AreaPage({ params }: Props) {
           <p className="breadcrumbs">
             <Link href="/">Home</Link> / <Link href="/service-areas">Service areas</Link> / {area.city}
           </p>
-          <h1>Commercial asphalt paving in {area.city}, TX</h1>
+          <p className="eyebrow">{area.kicker}</p>
+          <h1>{area.h1}</h1>
           <p>{area.hero}</p>
         </div>
       </section>
       <section className="section">
         <div className="wrap quote-layout">
           <article className="prose">
+            <div className="note">
+              <strong>{area.note.title}.</strong> {area.note.text}
+            </div>
             {area.sections.map((section) => (
               <section key={section.heading}>
                 <h2>{section.heading}</h2>
@@ -64,20 +68,28 @@ export default async function AreaPage({ params }: Props) {
                 ))}
               </section>
             ))}
-            <h2>Highways and commercial corridors</h2>
-            <ul>
+            <h2>What to send with a {area.city} request</h2>
+            <ul className="ask-list">
+              {area.askFor.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <h2>Roads people use to place a {area.city} site</h2>
+            <ul className="chip-row">
               {area.corridors.map((corridor) => (
                 <li key={corridor}>{corridor}</li>
               ))}
             </ul>
-            <h2>Local landmarks and reference points</h2>
-            <p className="muted">These names help locate a property. They are not a list of completed projects.</p>
-            <ul>
+            <h2>Location references, not a project list</h2>
+            <p className="muted">
+              These names help a crew find the property. They are not a claim of work at that landmark.
+            </p>
+            <ul className="chip-row">
               {area.landmarks.map((landmark) => (
                 <li key={landmark}>{landmark}</li>
               ))}
             </ul>
-            <h2>Services available for {area.city} properties</h2>
+            <h2>Commercial services for {area.city} properties</h2>
             <ul>
               {services.map((service) => (
                 <li key={service.slug}>
@@ -85,16 +97,20 @@ export default async function AreaPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-            <h2>{area.city} paving FAQ</h2>
+            <h2>{area.city} paving questions</h2>
             <FaqList items={area.faqs} />
           </article>
           <aside className="panel">
             <h2>Quote a {area.city} property</h2>
+            <p className="muted">Commercial lots only. Include the road, the size, and the heaviest vehicle.</p>
             <QuoteForm compact />
           </aside>
         </div>
       </section>
-      <CtaBand title={`Request a ${area.city} paving estimate`} />
+      <CtaBand
+        title={`Tell us about the ${area.city} lot`}
+        text="The road, the approximate size, and whether trucks use the pavement are enough to start. A coordinator will follow up."
+      />
     </>
   );
 }

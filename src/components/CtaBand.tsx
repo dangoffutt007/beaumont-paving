@@ -2,8 +2,8 @@ import Link from "next/link";
 import { site } from "@/config/site";
 
 export function CtaBand({
-  title = "Request a commercial paving estimate",
-  text = "Tell us the city, the approximate size, and whether the lot sees truck traffic. A coordinator will follow up.",
+  title = "Tell us about the lot",
+  text = "City, approximate size, and whether trucks use the pavement. A coordinator will follow up.",
 }: {
   title?: string;
   text?: string;
